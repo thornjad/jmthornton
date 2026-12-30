@@ -4,17 +4,19 @@ import BlogPost from '../../../layouts/BlogPost.astro';
 
 <BlogPost
   title="Getting RailDriver to work on Linux"
-  description="Getting my RailDriver train sim console working through Proton on Linux so that Train Sim World 6 can read it as a native controller"
+  description="Getting my RailDriver train sim console working through Proton on Linux so that Train Sim World 6/7 can read it as a native controller"
   slug="raildriver-linux"
   publishedDate="2026-08-15"
+  modifiedDate="2026-12-29"
   hasPrism={true}
 >
-  <h1 class="post-title">Getting RailDriver to work on Linux</h1>
-  <time datetime="2026-08-15">August 15, 2026</time>
+  <h1 class="post-title">Getting RailDriver to work on Linux in Train Sim World</h1>
+  <time datetime="2026-12-29">Updated: December 29, 2026</time>&nbsp;
+  <time datetime="2026-08-15">Originally posted: August 15, 2026</time>
 
   <div class="post-main">
     <div class="blog-body">
-      <p>Getting a <a href="https://piengineering.com/pages/raildriver">RailDriver</a> console recognized by Train Sim World 6 on Linux, running through Proton, takes a few steps that aren't obvious anywhere in one place. Here's what worked for me, on Ubuntu 26.04.</p>
+      <p>Getting a <a href="https://piengineering.com/pages/raildriver">RailDriver</a> console recognized by Train Sim World 6 (and 7) on Linux, running through Proton, takes a few steps that aren't obvious anywhere in one place. Here's what worked for me, on Ubuntu 26.04.</p>
 
       <ol>
         <li>
@@ -33,17 +35,25 @@ KERNEL=="hidraw*", ATTRS&#123;idVendor&#125;=="05f3", MODE="0666", TAG+="uaccess
           <pre><code class="language-shell">PROTON_ENABLE_HIDRAW="0x05f3/0x00d2" %command%</code></pre>
         </li>
         <li>
-          <p>This launch option won't take effect until Proton's prefix registry is rebuilt, which can be forced by switching Proton versions. First, back up and remove <code>system.reg</code> from TSW6's Proton prefix (with 3656800 being TSW6's Steam app ID)</p>
-          <pre><code class="language-shell">mv ~/.local/share/Steam/steamapps/compatdata/3656800/pfx/system.&#123;reg,reg.bak&#125;</code></pre>
+          <p>This launch option won't take effect until Proton's prefix registry is rebuilt, which can be forced by switching Proton versions. First, back up and remove <code>system.reg</code> from TSW6's Proton prefix. The exact path here differs by the exact game (6, 7, or earlier). The easiest way to get the game's ID is to go to the Steam store page and look at the URL.</p>
+          <p>Here's the command for Train Sim World 6:
+            <pre><code class="language-shell">mv ~/.local/share/Steam/steamapps/compatdata/3656800/pfx/system.&#123;reg,reg.bak&#125;</code></pre>
+          </p>
+          <p>And here's the command you need for Train Sim World 7:
+            <pre><code class="language-shell">mv ~/.local/share/Steam/steamapps/compatdata/4678800/pfx/system.&#123;reg,reg.bak&#125;</code></pre>
+          </p>
+
         </li>
         <li>
           <p>
-            Then, in the game's compatibility options, choose a different Proton version. If no specific version was selected, then select one now, going two versions before the latest should be plenty safe.</p>
+            Then, in the game's compatibility options, choose a different Proton version. If no specific version was selected, then select one now, going one or two versions before the latest should be plenty safe.</p>
         </li>
-        <li><p>Launch the game once. This is important, otherwise the new version won't fully take. TSW <em>loves</em> compiling Vulkan shaders for a thousand years, so you may find yourself with surprise meditation time, especially if you have many DLCs. You should probably be able to skip compiling, since you're not going to play the game in this state, but when I tried this, the game simply wouldn't launch.</p></li>
-        <li><p>Now close the game, and switch back to your default Proton version, or latest (I switched to Proton 9 when this post was written).</p></li>
+        <li><p>Launch the game once. This is important, otherwise the new version won't fully take. TSW <em>loves</em> compiling Vulkan shaders for a thousand years, so you may find yourself with surprise meditation time, especially if you have many DLCs. Don't skip compiling the shaders or the game may not launch.</p>
+        <li><p>[Optional] Now close the game, and switch back to your default Proton version, or latest (I switched to Proton 10 when this post was updated).</p></li>
         <li>
-          <p>Launch, then in the game settings: Controls &gt; Advanced Controls, click Calibrate (or press E), run through calibration. Calibration is per-train, and while some trains work without it, most need it. I wish calibration were game-level instead, but there's a lot of things I wish about Train Sim World working differently.</p>
+          <p>Then in the game settings: Controls &gt; Advanced Controls, click Calibrate (or press E), run through calibration. Calibration is per-train, and while some trains work without it, most need it. I wish calibration were game-level instead, but there's a lot of things I wish about Train Sim World working differently.</p>
+          <p>When the RailDriver is detected by the game, the display on the controller should show <pre>---</pre> rather than the default <pre>rd</pre>.</p>
+          <p>If calibration isn't an option in Advanced Controls, then the game isn't detecting the controller. Try selecting a different Proton version and try again.</p>
         </li>
       </ol>
 
