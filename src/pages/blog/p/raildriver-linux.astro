@@ -31,7 +31,7 @@ KERNEL=="hidraw*", ATTRS&#123;idVendor&#125;=="05f3", MODE="0666", TAG+="uaccess
 
         <li><p>Add yourself to <code>plugdev</code> if you aren't already (<code>sudo usermod -aG plugdev $USER</code>), then reboot. There's probably some way to cause this to take effect without rebooting, but I'd bet rebooting is easier.</p></li>
         <li>
-          <p>In Steam, set TSW6's launch options (in the game's properties) to this, making sure to match the same device ID you found in step 1, prefixed with <code>0x</code>:</p>
+          <p>In Steam, set the game's launch options (in the game's properties) to this, making sure to match the same device ID you found in step 1, prefixed with <code>0x</code>:</p>
           <pre><code class="language-shell">PROTON_ENABLE_HIDRAW="0x05f3/0x00d2" %command%</code></pre>
         </li>
         <li>
@@ -52,7 +52,7 @@ KERNEL=="hidraw*", ATTRS&#123;idVendor&#125;=="05f3", MODE="0666", TAG+="uaccess
         <li><p>[Optional] Now close the game, and switch back to your default Proton version, or latest (I switched to Proton 10 when this post was updated).</p></li>
         <li>
           <p>Then in the game settings: Controls &gt; Advanced Controls, click Calibrate (or press E), run through calibration. Calibration is per-train, and while some trains work without it, most need it. I wish calibration were game-level instead, but there's a lot of things I wish about Train Sim World working differently.</p>
-          <p>When the RailDriver is detected by the game, the display on the controller should show <pre>---</pre> rather than the default <pre>rd</pre>.</p>
+          <p>When the RailDriver is detected by the game, the display on the controller should show <code>---</code> rather than the default <code>rd</code>.</p>
           <p>If calibration isn't an option in Advanced Controls, then the game isn't detecting the controller. Try selecting a different Proton version and try again.</p>
         </li>
       </ol>
