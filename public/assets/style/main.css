@@ -323,6 +323,17 @@ ol {
   }
 }
 
+ol {
+  > li::before {
+    content: counter(list-item) ".";
+    top: 0.25em;
+  }
+
+  > li {
+    padding-left: 3ch;
+  }
+}
+
 a {
   color: var(--anchor);
   text-decoration-color: var(--mint);
